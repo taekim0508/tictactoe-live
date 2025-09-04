@@ -1,0 +1,142 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --svg-x: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><line x1='10' y1='10' x2='90' y2='90' stroke='black' stroke-width='10'/><line x1='90' y1='10' x2='10' y2='90' stroke='black' stroke-width='10'/></svg>");
+    --svg-o: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' stroke='black' stroke-width='10' fill='none'/></svg>");
+}
+
+body {
+    color: rgba(0, 0, 0, 1);
+    background-color: rgba(255, 255, 255, 1);
+    transition: all 0.3s ease;
+}
+
+button {
+    padding: 1em;
+    color: white;
+    background-color: rgba(0, 0, 0, 1);
+    border-radius: 5px;
+    border: rgba(0, 0, 0, 1);
+    margin: 1em;
+    cursor: pointer;
+}
+
+.button-dark {
+    color: rgba(0, 0, 0, 1);
+    background-color: white;
+}
+
+.dark-mode {
+    color: rgba(255, 255, 255, 1);
+    background-color: rgba(0, 0, 0, 1);
+
+    --svg-x: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><line x1='10' y1='10' x2='90' y2='90' stroke='white' stroke-width='10'/><line x1='90' y1='10' x2='10' y2='90' stroke='white' stroke-width='10'/></svg>");
+    --svg-o: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' stroke='white' stroke-width='10' fill='none'/></svg>");
+}
+
+.container {
+    width: 100vw;
+    height: 100vh;
+    max-width: 500px;
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding-top: 2rem;
+}
+
+/* command + / commentate
+    command + tab move back */
+
+.display-gameboard {
+    width: 300px;
+    height: 300px;
+
+    display: grid;
+    /* 
+    grid-template-columns: repeat(3, auto) assigns 3 equal columns to automatically adjust to the size of the content 
+    grid-template-columns: repeat(3, 33.3333%) equally assigns 3 columns to take up 33% of its content's space which is an explicit value
+    */
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    /* centers board horizontally & vertically */
+    justify-content: center;
+    align-content: center;
+    /* centers children horizontally & vertically */
+    justify-items: center;
+    align-items: center;
+
+    margin: 0 auto;
+}
+
+.cell {
+    width: 100%;
+    height: 100%;
+    border: 3px solid;
+    box-sizing: border-box;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.display-gameboard.x .cell:not(.x):not(.o):hover,
+.display-gameboard.o .cell:not(.x):not(.o):hover {
+    cursor: pointer;
+}
+
+.cell:nth-child(-n+3) {
+    border-top: none;
+}
+
+.cell:nth-child(3n + 1) {
+    border-left: none
+}
+
+.cell:nth-child(3n) {
+    border-right: none;
+}
+
+.cell:nth-child(n + 7) {
+    border-bottom: none;
+}
+
+.cell.x::before,
+.display-gameboard.x .cell:not(.x):not(.o):hover::before {
+    content: "";
+    position: absolute;
+    width: 90%;
+    height: 90%;
+    background-image: var(--svg-x);
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    pointer-events: none;
+}
+
+.cell.o::before,
+.display-gameboard.o .cell:not(.x):not(.o):hover::before {
+    content: "";
+    position: absolute;
+    width: 90%;
+    height: 90%;
+    background-image: var(--svg-o);
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    pointer-events: none;
+}
+
+.display-gameboard.o .cell:not(.x):not(.o):hover::before,
+.display-gameboard.x .cell:not(.x):not(.o):hover::before {
+    opacity: 0.2;
+}
